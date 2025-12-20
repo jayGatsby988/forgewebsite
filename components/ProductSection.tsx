@@ -97,7 +97,7 @@ export function ProductSection() {
                         <div className="text-xs text-gray-400">Latency</div>
                       </div>
                       <div>
-                        <div className="text-2xl font-bold text-[#00C8FF]">50K+</div>
+                        <div className="text-2xl font-bold text-[#00C8FF]">200+</div>
                         <div className="text-xs text-gray-400">Users</div>
                       </div>
                     </div>
