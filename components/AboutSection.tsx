@@ -65,7 +65,7 @@ export function AboutSection() {
                 </div>
                 <div className="text-center p-6 glass rounded-2xl hover:scale-110 transition-all duration-300">
                   <Users className="w-12 h-12 text-[#9600FF] mx-auto mb-4" />
-                  <div className="text-3xl font-bold text-white mb-2">50K+</div>
+                  <div className="text-3xl font-bold text-white mb-2">200+</div>
                   <div className="text-sm text-gray-400">Lives Changed</div>
                 </div>
                 <div className="col-span-2 text-center p-8 glass rounded-2xl hover:scale-105 transition-all duration-300 bg-gradient-to-r from-[#00C8FF]/10 to-[#9600FF]/10">
