@@ -1,33 +1,31 @@
-'use client';
-
-import { HeroSection } from '@/components/HeroSection';
-import { AboutSection } from '@/components/AboutSection';
-import { FeaturesSection } from '@/components/FeaturesSection';
-import { AIFeaturesSection } from '@/components/AIFeaturesSection';
-import { RoadmapSection } from '@/components/RoadmapSection';
-import { TeamSection } from '@/components/TeamSection';
-import { ProductSection } from '@/components/ProductSection';
-import { CTASection } from '@/components/CTASection';
+import { Curtain } from '@/components/Curtain';
+import { ScrollProgress } from '@/components/ScrollProgress';
+import { Nav } from '@/components/Nav';
+import { Hero } from '@/components/Hero';
+import { Marquee } from '@/components/Marquee';
+import { Product } from '@/components/Product';
+import { Features } from '@/components/Features';
+import { Roadmap } from '@/components/Roadmap';
+import { Team } from '@/components/Team';
+import { Waitlist } from '@/components/Waitlist';
 import { Footer } from '@/components/Footer';
-import { Navbar } from '@/components/Navbar';
-import { LoadingScreen } from '@/components/LoadingScreen';
 
 export default function Home() {
   return (
     <>
-      <LoadingScreen />
-      <Navbar />
-      <main className="relative overflow-hidden">
-        <HeroSection />
-        <FeaturesSection />
-        <AIFeaturesSection />
-        <RoadmapSection />
-        <TeamSection />
-        <ProductSection />
-        <AboutSection />
-        <CTASection />
-        <Footer />
+      <Curtain />
+      <ScrollProgress />
+      <Nav />
+      <main id="main">
+        <Hero />
+        <Marquee />
+        <Product />
+        <Features />
+        <Roadmap />
+        <Team />
+        <Waitlist />
       </main>
+      <Footer />
     </>
   );
 }

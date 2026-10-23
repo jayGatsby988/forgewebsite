@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="10" fill="#0B0B0C"/>
+  <!-- Anvil silhouette with the F cut from the face -->
+  <path fill="#FF4D1C" d="M8 18h48v8H40v6h10v8H40v4h8v6H16v-6h8V40H16v-8h8v-6H8z"/>
+</svg>

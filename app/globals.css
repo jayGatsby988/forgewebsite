@@ -4,116 +4,139 @@
 
 @layer base {
   :root {
-    --background: 222 47% 4%;
-    --foreground: 0 0% 98%;
-    --neon-blue: 200 100% 60%;
-    --neon-purple: 270 100% 65%;
-    --glow-blue: 200 100% 50%;
-    --glow-purple: 270 100% 55%;
+    --background: 240 4% 5%;
+    --foreground: 42 28% 93%;
+    --card: 240 5% 7%;
+    --card-foreground: 42 28% 93%;
+    --popover: 240 5% 7%;
+    --popover-foreground: 42 28% 93%;
+    --primary: 13 100% 55%;
+    --primary-foreground: 240 4% 5%;
+    --secondary: 240 5% 10%;
+    --secondary-foreground: 42 28% 93%;
+    --muted: 240 5% 10%;
+    --muted-foreground: 36 6% 61%;
+    --accent: 13 100% 55%;
+    --accent-foreground: 240 4% 5%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 42 28% 93%;
+    --border: 42 28% 93% / 0.1;
+    --input: 42 28% 93% / 0.1;
+    --ring: 13 100% 55%;
+    --chart-1: 13 100% 55%;
+    --chart-2: 42 28% 93%;
+    --chart-3: 36 6% 61%;
+    --chart-4: 240 5% 20%;
+    --chart-5: 240 5% 10%;
+    --radius: 0.25rem;
   }
 
   * {
     @apply border-border;
   }
 
+  html {
+    scroll-padding-top: 4.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
-    @apply bg-[#0A0A0F] text-foreground;
+    @apply bg-ink text-bone font-sans antialiased;
     overflow-x: hidden;
   }
 
-  html {
-    scroll-behavior: smooth;
+  ::selection {
+    background: #ff4d1c;
+    color: #0b0b0c;
+  }
+
+  :focus-visible {
+    outline: 2px solid #ff4d1c;
+    outline-offset: 3px;
   }
 }
 
 @layer utilities {
-  .glow-blue {
-    box-shadow: 0 0 20px rgba(0, 200, 255, 0.3),
-                0 0 40px rgba(0, 200, 255, 0.2),
-                0 0 60px rgba(0, 200, 255, 0.1);
+  .text-balance {
+    text-wrap: balance;
   }
 
-  .glow-purple {
-    box-shadow: 0 0 20px rgba(150, 0, 255, 0.3),
-                0 0 40px rgba(150, 0, 255, 0.2),
-                0 0 60px rgba(150, 0, 255, 0.1);
+  .hairline-t {
+    border-top: 1px solid rgba(242, 239, 232, 0.1);
   }
 
-  .glow-mixed {
-    box-shadow: 0 0 30px rgba(0, 200, 255, 0.2),
-                0 0 60px rgba(150, 0, 255, 0.2);
+  .hairline-b {
+    border-bottom: 1px solid rgba(242, 239, 232, 0.1);
   }
 
-  .text-glow-blue {
-    text-shadow: 0 0 20px rgba(0, 200, 255, 0.5),
-                 0 0 40px rgba(0, 200, 255, 0.3);
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-dust;
   }
 
-  .text-glow-purple {
-    text-shadow: 0 0 20px rgba(150, 0, 255, 0.5),
-                 0 0 40px rgba(150, 0, 255, 0.3);
+  .display {
+    @apply font-display uppercase leading-[0.86] tracking-[-0.01em];
   }
 
-  .glass {
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+  /* The wordmark spans the viewport; the tracking keeps the letters from touching. */
+  .wordmark {
+    font-size: clamp(5.5rem, 43vw, 46rem);
+    line-height: 0.8;
+    letter-spacing: -0.015em;
   }
 
-  .glass-strong {
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+  .pause-on-hover:hover .animate-marquee {
+    animation-play-state: paused;
   }
 
-  .gradient-blue-purple {
-    background: linear-gradient(135deg, #00C8FF 0%, #9600FF 100%);
-  }
-
-  .gradient-dark {
-    background: linear-gradient(135deg, rgba(0, 200, 255, 0.1) 0%, rgba(150, 0, 255, 0.1) 100%);
-  }
-
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
-  }
-
-  .animate-pulse-glow {
-    animation: pulse-glow 3s ease-in-out infinite;
-  }
-
-  .animate-fade-up {
-    animation: fade-up 0.8s ease-out;
+  @media (prefers-reduced-motion: reduce) {
+    .animate-marquee {
+      animation: none;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
   }
 }
 
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-20px);
-  }
-}
-
-@keyframes pulse-glow {
-  0%, 100% {
-    box-shadow: 0 0 20px rgba(0, 200, 255, 0.3),
-                0 0 40px rgba(150, 0, 255, 0.2);
-  }
-  50% {
-    box-shadow: 0 0 40px rgba(0, 200, 255, 0.5),
-                0 0 80px rgba(150, 0, 255, 0.4);
-  }
-}
-
-@keyframes fade-up {
+/* CSS-only reveals for above-the-fold content: they run as soon as the
+   stylesheet loads, so nothing waits on JavaScript to become visible. */
+@keyframes reveal-up {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(24px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
+  }
+}
+@keyframes mask-line-up {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: none;
+  }
+}
+.reveal-css {
+  animation: reveal-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.mask-line-css {
+  animation: mask-line-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-css,
+  .mask-line-css {
+    animation: none;
   }
 }

@@ -1,26 +1,54 @@
 import './globals.css';
 import type { Metadata } from 'next';
-import { Space_Grotesk } from 'next/font/google';
+import { Bebas_Neue, Manrope } from 'next/font/google';
 
-const spaceGrotesk = Space_Grotesk({
+const display = Bebas_Neue({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-space-grotesk',
+  weight: '400',
+  variable: '--font-display',
+  display: 'swap',
 });
 
+const sans = Manrope({
+  subsets: ['latin'],
+  variable: '--font-sans',
+  display: 'swap',
+});
+
+const SITE = 'https://forge-fitness.org';
+const DESCRIPTION =
+  'Forge is an AI fitness coach for iOS and Android. Log every set, follow a plan that adapts to you, and track nutrition, supplements and progress in one place. Now in private beta.';
+
 export const metadata: Metadata = {
-  title: 'Forge | AI-Powered Fitness',
-  description: 'Your personal AI fitness coach that adapts to your goals, tracks your progress, and transforms your body with intelligent workout plans.',
+  metadataBase: new URL(SITE),
+  title: {
+    default: 'Forge — AI fitness coach, in private beta',
+    template: '%s — Forge',
+  },
+  description: DESCRIPTION,
+  applicationName: 'Forge',
+  keywords: ['Forge', 'fitness app', 'AI coach', 'workout tracker', 'adaptive training', 'nutrition tracking'],
+  themeColor: '#0B0B0C',
+  openGraph: {
+    type: 'website',
+    url: SITE,
+    siteName: 'Forge',
+    title: 'Forge — AI fitness coach, in private beta',
+    description: DESCRIPTION,
+    locale: 'en_US',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Forge — AI fitness coach, in private beta',
+    description: DESCRIPTION,
+  },
+  robots: { index: true, follow: true },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark">
-      <body className={spaceGrotesk.className}>{children}</body>
+    <html lang="en" className={`${display.variable} ${sans.variable} dark`}>
+      <body>{children}</body>
     </html>
   );
 }
