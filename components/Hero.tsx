@@ -46,7 +46,7 @@ export function Hero() {
           <Reveal delay={0.6}>
             <p className="mt-6 max-w-[48ch] text-base leading-relaxed text-dust md:text-lg">
               Forge logs your sets, adapts your plan to how you actually trained, and keeps nutrition, supplements and
-              progress in one place. Built by four people who lift. In private beta now.
+              progress in one place. Built by five people who lift. In private beta now.
             </p>
           </Reveal>
           <Reveal delay={0.7} className="mt-8 flex flex-wrap items-center gap-3">

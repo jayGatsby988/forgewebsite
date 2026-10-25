@@ -51,7 +51,7 @@ export function Product() {
         <Num n="200+" l="Beta users" />
         <Num n="1,000+" l="Workouts logged" />
         <Num n="2" l="Platforms, iOS + Android" />
-        <Num n="4" l="Co-founders" />
+        <Num n="5" l="Co-founders" />
       </Reveal>
     </Section>
   );

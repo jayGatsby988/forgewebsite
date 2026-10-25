@@ -6,6 +6,7 @@ const TEAM = [
   { name: 'Pravanram Vijayabarath', role: 'Co-Founder, Marketing & Outreach', mono: 'PV' },
   { name: 'Syed Rizvi', role: 'Co-Founder & UI/UX Designer', mono: 'SR' },
   { name: 'Josh Pham', role: 'Co-Founder & Full-Stack Developer', mono: 'JP' },
+  { name: 'Trishank Methukula', role: 'Co-Founder & Engineer', mono: 'TM' },
 ];
 
 export function Team() {
@@ -13,7 +14,7 @@ export function Team() {
     <Section id="team" n="04" label="Team">
       <Reveal>
         <h2 id="team-title" className="display max-w-[16ch] text-balance text-[clamp(2.6rem,6vw,6rem)]">
-          Four co-founders. One gym.
+          Five co-founders. One gym.
         </h2>
       </Reveal>
       <Reveal delay={0.1}>
